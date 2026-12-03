@@ -1,0 +1,105 @@
+{
+  "name": "@dsh-workbench/module-superagent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "superagent 模块：独立 dsh 插件包",
+  "type": "module",
+  "exports": {
+    ".": "./dist/host.js",
+    "./client": "./client.js"
+  },
+  "files": [
+    "dist",
+    "client.js",
+    "DEVELOPING.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "dsh-wb-module build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "selfcheck": "dsh-wb-module build && dsh-wb-module design check && node scripts/smoke.mjs",
+    "check": "dsh-wb-module check",
+    "check:duplication": "jscpd src scripts",
+    "duplication:report": "jscpd src scripts --reporters html,json --output coverage/duplication",
+    "lint": "dsh-wb-module lint",
+    "design": "dsh-wb-module design",
+    "prepack": "dsh-wb-module build"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@dsh-workbench/core"
+      ],
+      "external": [
+        "@dsh-workbench/core/client",
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
+    },
+    "workbench": {
+      "apiVersion": 3,
+      "unit": "superagent",
+      "title": {
+        "zh": "SuperAgent",
+        "en": "SuperAgent"
+      },
+      "card": {
+        "order": 90
+      },
+      "tools": [
+        {
+          "name": "superagent_queue",
+          "writes": false,
+          "key": "queue"
+        },
+        {
+          "name": "superagent_accept",
+          "writes": true,
+          "key": "accept"
+        },
+        {
+          "name": "superagent_ask",
+          "writes": true,
+          "key": "ask"
+        },
+        {
+          "name": "superagent_report",
+          "writes": true,
+          "key": "report"
+        }
+      ],
+      "host": {
+        "inject": []
+      }
+    },
+    "workbenchFaces": {
+      "host": "src/host.ts",
+      "client": "src/client.tsx"
+    }
+  },
+  "dependencies": {
+    "@dsh-workbench/shared": "^1.6.2",
+    "dayjs": "^1.11.23"
+  },
+  "peerDependencies": {
+    "@dsh-workbench/core": "^1.6.2",
+    "react": "*"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.2",
+    "@dsh-workbench/core": "^1.6.2",
+    "@dsh-workbench/module-tools": "^1.6.2",
+    "@types/node": "^24.19.0",
+    "@types/react": "^19.3.0",
+    "jscpd": "5.4.2",
+    "react": "^19.3.0",
+    "typescript": "5.9",
+    "vitest": "^5.0.2"
+  }
+}
